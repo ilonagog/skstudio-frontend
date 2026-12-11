@@ -22,9 +22,14 @@ export default function CartPage (){
                         {cart.map((item) => (
                             <div key={item.id} className="flex items-center justify-between border-b pb-6">
                                 <div>
-                                    <img src={item.image} alt={item.name} className="h-24 w-24 rounded-lg object-cover"/>
+                                    {item.image_url ? (
+                                        <img src={item.image_url} alt={item.name} className="h-24 w-24 rounded-lg object-cover"/>
+                                    ) : (
+                                        <div>No image
+                                        </div>
+                                    )}
                                     <h2 className="font-medium">{item.name}</h2>
-                                    <p>${item.price.toFixed(2)}</p>
+                                    <p>${Number(item.price).toFixed(2)}</p>
                                     <div className="mt-3 flex items-center gap-3">
                                         <Button variant="outline" size="sm" onClick={()=>updatedQuantity(item.id, item.quantity -1)} disabled={item.quantity <=1}> - </Button>
                                         <span>{item.quantity}</span>
@@ -33,7 +38,7 @@ export default function CartPage (){
                                     </div>
                                 </div>
                                 <div>
-                                    <p className="font-semibold">${(item.price * item.quantity).toFixed(2)}</p>
+                                    <p className="font-semibold">${(Number(item.price) * item.quantity).toFixed(2)}</p>
                                 </div>
                             </div>
                         ))}

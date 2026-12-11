@@ -1,8 +1,9 @@
 "use client";
 import { createContext, useContext, useState } from "react";
+import type { Product } from "@/types/product";
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
-type Product = {id: number; name: string;  price: number; image: string; };
+// type Product = {id: number; name: string;  price: number; image: string; };
 type CartItem =  Product & {quantity: number};
 type CartContextType = {
     cart: CartItem[];
@@ -32,7 +33,7 @@ export default function CartProvider({children}: {children: React.ReactNode}){
     const totalItems = cart.reduce((sum, item) => sum +item.quantity, 0);
     console.log("in cart is ", cart)
 
-    const totalPrice = cart.reduce((sum, item)=> sum + item.price * item.quantity, 0 );
+    const totalPrice = cart.reduce((sum, item)=> sum + Number(item.price) * item.quantity, 0 );
     console.log("price", cart )
     const updatedQuantity =(productId: number, quantity: number) =>{
         if(quantity <1 ) return;
