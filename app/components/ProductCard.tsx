@@ -44,7 +44,7 @@ export default function ProductCard({productItem, isAdmin,}: ProductCardProps){
             <img src={image} alt={name} className="aspect-[4/5] w-full rounded-lg object-cover"/>
             <div className="pt-3">
                 <h2 className="font-medium">{name}</h2>
-                <p className="mt-1 text-xs">${price.toFixed(2)}</p>
+                <p className="mt-1 text-xs">${Number(productItem.price).toFixed(2)}</p>
                 {rating !== undefined && (
                     <div className="mt-2 flex items-center gap-2">
                         <div className="flex">

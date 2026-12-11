@@ -11,6 +11,8 @@ type NewProductForm = {
     name: string;
     price: string;
     description: string;
+    color: string;
+    
 }
 
 // type Product = {
@@ -28,10 +30,12 @@ export default function NewProduct(){
         name: "",
         price: "",
         description: "",
+        color: "",
+
     });
     const router = useRouter();
 
-    function handleChange(e: ChangeEvent<HTMLInputElement>){
+    function handleChange(e: ChangeEvent<HTMLTextAreaElement>){
         const {name, value} = e.target;
         setFormData((previous)=>({...previous,[name]: value}))
 
@@ -82,12 +86,12 @@ export default function NewProduct(){
     return (
         <div>
             <form onSubmit={handleSubmit}>
-                <Label>Name</Label>
-                <Input id="name" name="name" type="name" value={formData.name} onChange={handleChange}/>
+                <Label >Name</Label>
+                <Input id="name" name="name" type="text" value={formData.name} onChange={handleChange}/>
                 <Label>Description</Label>
-                <Textarea id="description" name="description" type="description" value={formData.description} onChange={handleChange}/>
+                <Textarea id="description" name="description" value={formData.description} onChange={handleChange}/>
                 <Label>Price</Label>
-                <Input id="price" name="price" type="price" value={formData.price} onChange={handleChange}/>
+                <Input id="price" name="price" type="number" value={formData.price} onChange={handleChange}/>
                 <Button type="submit" disabled={loading}>{loading ? "Saving..." : "Save product"}</Button>
             </form>
         </div>

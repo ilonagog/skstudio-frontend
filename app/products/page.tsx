@@ -5,65 +5,69 @@ import {useSearchParams} from "next/navigation";
 
 import ProductSort from "../components/ProductSort";
 import ProductFilters from "../components/ProductFilters";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import type { Product } from "@/types/product";
+import { getProducts } from "@/lib/api/products";
 
 
 // const searchParams =  useSearchParams();
 // const query = searchParams.get("q") ?? "";
-const products=[
-    {
-        id:1, 
-        name:"Painting", 
-        price: 5, 
-        color:"Cream", 
-        category: "Painting", 
-        material:"Canvas", 
-        description: "Painting of colors", 
-        image: "/painting.jpeg",
-        rating: 3.5,
-        reviewCount: 10,
-    }
-        ,
-    {
-        id:2, 
-        name:"Clay House", 
-        price: 10, 
-        color:"Cream", 
-        category: "Home Decor",
-        material:"Clay",  
-        description: "House from the clay",
-        image: "/clayhouse.jpeg",
-        rating: 2,
-        reviewCount: 16,
-    },
-            {
-        id:3, 
-        name:"Knitted scarf", 
-        price: 5,
-        color:"White", 
-        category: "Clothing", 
-        material:"Wool",  
-        description: "Purple scarf", 
-        image: "/scarf.jpeg",
-        rating: 4,
-        reviewCount: 9,
-    },
+// const products=[
+//     {
+//         id:1, 
+//         name:"Painting", 
+//         price: 5, 
+//         color:"Cream", 
+//         category: "Painting", 
+//         material:"Canvas", 
+//         description: "Painting of colors", 
+//         image: "/painting.jpeg",
+//         rating: 3.5,
+//         reviewCount: 10,
+//     }
+//         ,
+//     {
+//         id:2, 
+//         name:"Clay House", 
+//         price: 8, 
+//         color:"Cream", 
+//         category: "Home Decor",
+//         material:"Clay",  
+//         description: "House from the clay",
+//         image: "/clayhouse.jpeg",
+//         rating: 2,
+//         reviewCount: 16,
+//     },
+//             {
+//         id:3, 
+//         name:"Knitted scarf", 
+//         price: 7,
+//         color:"White", 
+//         category: "Clothing", 
+//         material:"Wool",  
+//         description: "Purple scarf", 
+//         image: "/scarf.jpeg",
+//         rating: 4,
+//         reviewCount: 9,
+//     },
         
-    {
-        id:4, 
-        name:"Christmas ornament", 
-        price: 10, 
-        color:"Cream", 
-        category: "Home Decor", 
-        material:"Clay", 
-        description: "Christmas Toy",
-        image: "/christmas.jpeg",
-        rating: 4.5,
-        reviewCount: 14,
-    },
-];
+//     {
+//         id:4, 
+//         name:"Christmas ornament", 
+//         price: 16, 
+//         color:"Cream", 
+//         category: "Home Decor", 
+//         material:"Clay", 
+//         description: "Christmas Toy",
+//         image: "/christmas.jpeg",
+//         rating: 4.5,
+//         reviewCount: 14,
+//     },
+// ];
 
 export default function ProductsPage(){
+    const [products, setProducts] = useState<Product[]>([]);
+    const [error, setError] = useState("");
     const [sortBy, setSortBy] = useState("featured");
     // const [query, setQuery] = useState("");
     const [selectedColors, setSelectedColors]= useState<string[]>([]);
@@ -78,11 +82,20 @@ export default function ProductsPage(){
     //     return searchKeys.some((key) => product[key].toLowerCase().includes(query.toLowerCase()))
     // });
 
+    useEffect(()=>{
+        getProducts()
+        .then((data) => {
+            setProducts(data);
+        })
+        .catch((error) =>{
+            setError(error.message);
+        })
+    }, []);
     const filteredProducts = products.filter((product)=>{
-        const colorOk = selectedColors.length === 0 || selectedColors.includes(product.color);
-        const materialOk = selectedMaterials.length === 0 || selectedMaterials.includes(product.material);
-        const categoryOk = selectedCategories.length === 0 || selectedCategories.includes(product.category);
-        const searchOk = query.length === 0 || searchKeys.some((key) => product[key].toLowerCase().includes(query.toLowerCase()));
+        const colorOk = selectedColors.length === 0 || selectedColors.includes(product.color ?? "");
+        const materialOk = selectedMaterials.length === 0 || selectedMaterials.includes(product.material ?? "");
+        const categoryOk = selectedCategories.length === 0 || selectedCategories.includes(product.category ?? "");
+        const searchOk = query.length === 0 || searchKeys.some((key) => (product[key] ?? "").toLowerCase().includes(query.toLowerCase()));
             return colorOk && materialOk && categoryOk && searchOk
     });
     const productsListed = [...filteredProducts].sort((a,b)=>{
