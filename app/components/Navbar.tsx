@@ -36,7 +36,7 @@ export default function Navbar() {
 
     async function  logoutUser () {
         try {
-            const response = await fetch("/logout", {
+            const response = await fetch("/api/logout", {
             method: "DELETE"
         })
         if(!response.ok){
