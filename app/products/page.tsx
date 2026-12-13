@@ -77,6 +77,9 @@ export default function ProductsPage(){
     const query = searchParams.get("q") ?? "";
 
     const searchKeys = ['name', 'color', 'material', 'description'] as const;
+    const normalize = (value: string | null |undefined) => {
+        return (value ?? "").trim().toLowerCase();
+    }
 
     // const handleSearch = products.filter((product) => {
     //     return searchKeys.some((key) => product[key].toLowerCase().includes(query.toLowerCase()))
@@ -94,7 +97,7 @@ export default function ProductsPage(){
     const filteredProducts = products.filter((product)=>{
         const colorOk = selectedColors.length === 0 || selectedColors.includes(product.color ?? "");
         const materialOk = selectedMaterials.length === 0 || selectedMaterials.includes(product.material ?? "");
-        const categoryOk = selectedCategories.length === 0 || selectedCategories.includes(product.category ?? "");
+        const categoryOk = selectedCategories.length === 0 || selectedCategories.some((category) => normalize(category) === normalize(product.category));
         const searchOk = query.length === 0 || searchKeys.some((key) => (product[key] ?? "").toLowerCase().includes(query.toLowerCase()));
             return colorOk && materialOk && categoryOk && searchOk
     });
