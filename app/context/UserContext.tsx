@@ -31,6 +31,7 @@ type UserContextType = {
     reviews: Review[];
     login: (user: User) => void;
     logout: () => void;
+    fetchReviews: ()=> Promise<void>;
 }
 
 
@@ -89,7 +90,7 @@ const UserProvider = ({children}: { children: ReactNode}) => {
         setUser(null)
     }
     return (
-        <UserContext.Provider value={{user, loggedIn, loading, login, logout, reviews, setReviews}}>
+        <UserContext.Provider value={{user, loggedIn, loading, login, logout, reviews, fetchReviews}}>
             {children}
         </UserContext.Provider>
     );
