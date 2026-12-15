@@ -6,6 +6,7 @@ import { useCart } from "@/app/context/CartContext";
 import { useEffect, useState } from "react";
 import { getProduct } from "@/lib/api/products";
 import type { Product } from "@/types/product";
+import ReviewForm from "@/app/components/reviews/ReviewForm";
 
 import ReviewList from "@/app/components/reviews/ReviewList";
 // const products=[
@@ -99,11 +100,12 @@ export default function ProductPage(){
                     <p className="mb-6 text-gray-600">Description: {product.description}</p>
                     <p className="mb-6 text-sm text-gray-600">Material: {product.material ?? "Not specified"}</p>
                     <Button onClick={()=> addToCart(product)}>Add to cart</Button>
-                    <div className="mt-10 border-t pt-6">
+                    <section className="mt-12 space-y-6">
                         <ReviewList productId={product.id}/>
+                        <ReviewForm productId={product.id}/>
                         {/* <h2 className="mb-3 text-xl font-semibold">Customer Reviews:</h2>
                         <p className="text-gray-500">{product.rating ?? "Not rated yet"}/5 ({product.reviewCount ?? 0} reviews)</p> */}
-                    </div>
+                    </section>
                 </div>
             </div>
         </main>
