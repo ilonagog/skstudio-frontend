@@ -71,7 +71,7 @@ export default function Account(){
                         <section className="rounded-2xl bg-[#81958A] p-7 text-white md:p-10">
                             <p className="text-xs font-medium tracking-[0.2em] text-white/80">YOUR SOFIKA ACCOUNT</p>
                             <h2 className="mt-3 text-3xl font-semibold">Welcome back, {user.first_name}</h2>
-                            <p className="mt-3 max-w-lg text-sm leading-6 text-white/85"> We're happy to have you here. Manage your purchases, update your details, and discover something beautiful.</p>
+                            <p className="mt-3 max-w-lg text-sm leading-6 text-white/85"> We&apos;re happy to have you here. Manage your purchases, update your details, and discover something beautiful.</p>
                             <Link href="/products" className="mt-6 inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-medium text-[#52665A] transition hover:bg-[#F1F4F0]">Explore collection
                              <ArrowRight size={16} />
                             </Link>

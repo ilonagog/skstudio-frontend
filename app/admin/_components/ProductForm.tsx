@@ -44,7 +44,19 @@ export default function ProductForm({ productId }: ProductFormProps) {
   const [loading, setLoading] = useState(Boolean(productId));
   const [saving, setSaving] = useState(false);
 
+  const [existingImages, setExistingImages] = useState<string[]>([]);
+  const [previewImages, setPreviewImages] = useState<string[]>([]);
+
   // Fetch existing product when editing
+  useEffect(() => {
+    const urls = formData.images.map((image) =>
+      URL.createObjectURL(image)
+    );
+    setPreviewImages(urls);
+    return() =>{
+      urls.forEach((url) => URL.revokeObjectURL(url));
+    };
+  },[formData.images])
   useEffect(() => {
     if (!productId) return;
 
@@ -67,6 +79,7 @@ export default function ProductForm({ productId }: ProductFormProps) {
           stock_quantity: String(data.stock_quantity ?? ""),
           images: [],
         });
+        setExistingImages(data.image_urls ?? []);
       } catch (error) {
         setErrors([
           error instanceof Error ? error.message : "Could not load product",
@@ -95,8 +108,9 @@ export default function ProductForm({ productId }: ProductFormProps) {
 
     setFormData((previous) => ({
       ...previous,
-      images: files,
+      images: [...previous.images, ...files],
     }));
+    e.target.value = "";
   }
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -310,8 +324,99 @@ export default function ProductForm({ productId }: ProductFormProps) {
               </div>
             </div>
           </section>
+          <section className="space-y-5 rounded-2xl border border-[#E6EAE5] bg-white p-6 shadow-sm md:p-8">
+            <div>
+                <h2 className="text-lg font-semibold text-[#303B34]">
+                    Product photography
+                </h2>
+                <p className="mt-1 text-sm text-gray-500">
+                    Add multiple angles and details of your handmade product.
+                </p>
+            </div>
 
-          <section className="space-y-4 rounded-2xl border border-[#E6EAE5] bg-white p-6 shadow-sm md:p-8">
+            {/* EXISTING IMAGES */}
+            {existingImages.length > 0 && (
+                <div>
+                    <p className="mb-3 text-sm font-medium text-[#39473D]">
+                        Current images ({existingImages.length})
+                    </p>
+
+                    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
+                        {existingImages.map((image, index) => (
+                            <div key={`${image}-${index}`} className="overflow-hidden rounded-lg border border-[#E6EAE5]">
+                                <img
+                                    src={image}
+                                    alt={`Product image ${index + 1}`}
+                                    className="aspect-square w-full object-cover"
+                                />
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            )}
+
+            {/* NEW IMAGE PREVIEWS */}
+            {previewImages.length > 0 && (
+                <div>
+                    <p className="mb-3 text-sm font-medium text-[#39473D]">
+                        New images ({previewImages.length})
+                    </p>
+
+                    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
+                        {previewImages.map((image, index) => (
+                            <div key={`${image}-${index}`} className="relative overflow-hidden rounded-lg border border-[#C9D4CB]">
+                                <img
+                                    src={image}
+                                    alt={`New product image ${index + 1}`}
+                                    className="aspect-square w-full object-cover"
+                                />
+
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setFormData((previous) => ({
+                                            ...previous,
+                                            images: previous.images.filter(
+                                                (_, i) => i !== index
+                                            ),
+                                        }));
+                                    }}
+                                    className="absolute right-2 top-2 rounded-full bg-white px-2 py-1 text-xs text-red-600 shadow"
+                                >
+                                    Remove
+                                </button>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            )}
+
+            {/* UPLOAD INPUT */}
+            <label
+                htmlFor="images"
+                className="flex cursor-pointer flex-col items-center rounded-xl border-2 border-dashed border-[#C9D4CB] bg-[#F8FAF7] px-6 py-10 text-center transition hover:bg-[#F1F5F0]"
+            >
+                <span className="font-medium text-[#39473D]">
+                    + Add more photos
+                </span>
+
+                <span className="mt-2 text-xs text-gray-500">
+                    Select multiple PNG, JPG or WEBP images
+                </span>
+
+                <input
+                    id="images"
+                    name="images"
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    onChange={handleImageChange}
+                    className="hidden"
+                />
+            </label>
+        </section>
+
+          {/* <section className="space-y-4 rounded-2xl border border-[#E6EAE5] bg-white p-6 shadow-sm md:p-8">
             <h2 className="text-lg font-semibold text-[#303B34]">
               Product photography
             </h2>
@@ -343,7 +448,7 @@ export default function ProductForm({ productId }: ProductFormProps) {
                 className="hidden"
               />
             </label>
-          </section>
+          </section> */}
 
           <div className="flex justify-end gap-3">
             <Button

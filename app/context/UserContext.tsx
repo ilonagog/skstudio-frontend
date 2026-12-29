@@ -1,6 +1,6 @@
 "use client";
 
-import {createContext, useState, useEffect, useCallback, type ReactNode} from "react";
+import {createContext, useState, useEffect, useCallback, useContext, type ReactNode} from "react";
 
 export type User = {
     id: number;
@@ -31,10 +31,21 @@ type UserContextType = {
     reviews: Review[];
     login: (user: User) => void;
     logout: () => void;
+    updateUser: (user: User) => void;
+    fetchReviews: ()=> Promise<void>;
 }
 
 
 const UserContext = createContext<UserContextType | undefined>(undefined);
+
+export const useUser =() =>{
+    const context = useContext(UserContext);
+
+    if(!context) {
+        throw new Error("useUser must be used within a ")
+    }
+    return context;
+};
 
 const UserProvider = ({children}: { children: ReactNode}) => {
     const [user, setUser]= useState<User | null>(null);
@@ -87,9 +98,14 @@ const UserProvider = ({children}: { children: ReactNode}) => {
     }
     const logout=()=>{
         setUser(null)
-    }
+        setReviews([]);
+    };
+
+    const updateUser = (updatedUser: User) => {
+        setUser(updatedUser);
+    };
     return (
-        <UserContext.Provider value={{user, loggedIn, loading, login, logout, reviews, setReviews}}>
+        <UserContext.Provider value={{user, loggedIn, loading, login, logout, reviews, updateUser, fetchReviews}}>
             {children}
         </UserContext.Provider>
     );

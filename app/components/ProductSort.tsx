@@ -28,16 +28,10 @@ export default function ProductSort({sortBy, onSortChange,}: ProductSortProps){
 //     onSort(sortedProducts);
 // }
     return (
-        <div>
-            <h1>Sort By:</h1>
-            <select
-            className="rounded-lg border border-neutral-700 bg-neutral-900 px-3 py-2 text-sm text-white outline-none focus:border-neutral-400"
-            value={sortBy} onChange={(e) => onSortChange(e.target.value)}
-            >
+        <select aria-label ="Sort products" value={sortBy} onChange={(e) => onSortChange(e.target.value)} className="max-w-[150px] cursor-pointer border-0 bg-transparent py-2 text-[10px] uppercase tracking-[0.12em] text-[#555D53] outline-none">
             <option value="featured">Featured</option>
             <option value="price-low">Price: low to high</option>
             <option value="price-high">Price: high to low</option>
-            </select>
-        </div>
+        </select>
     )
 }

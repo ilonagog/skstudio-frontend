@@ -8,6 +8,7 @@ export type Product = {
     material: string | null;
     category: string | null;
     image_url?: string | null;
+    image_urls?: string[];
     rating?: number;
     reviewCount?: number;
 };
