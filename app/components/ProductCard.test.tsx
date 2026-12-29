@@ -7,7 +7,11 @@ const product = {
   name: "Painting",
   price: 5,
   description: "Painting of colors",
-  image: "/painting.jpg",
+  image_url: "/painting.jpg",
+  stock_quantity: 10,
+  color: "Cream",
+  material: "Clay",
+  category: "Home decor",
 };
 
 describe("ProductCard", () => {
